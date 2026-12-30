@@ -32,7 +32,6 @@ The objective is to understand normal network behaviour, investigate network pro
 ```text
 Network-Traffic-Analysis/
 ├── captures/
-│   ├── network_traffic.pcapng
 │   └── port_scan.pcap
 ├── reports/
 │   ├── dns-analysis.txt
@@ -45,10 +44,11 @@ Network-Traffic-Analysis/
 │       ├── port-22-open-wireshark.png
 │       └── port-scan-wireshark.png
 ├── zeek/
-│   ├── baseline-logs/
 │   └── port-scan-logs/
 └── README.md
 ```
+
+**Privacy Note:** The original baseline PCAP and baseline Zeek logs are retained locally and excluded from this public repository for privacy reasons.
 
 ## 5. Methodology
 
@@ -87,24 +87,28 @@ Processed the captured PCAP files using Zeek and examined:
 ## 6. Key Findings
 
 ### DNS Analysis
+
 - 30 DNS log records.
 - 29 NOERROR responses.
 - 1 NXDOMAIN response.
 - DNS queries included A, AAAA and HTTPS record types.
 
 ### Connection Analysis
+
 - 58 connection records.
 - 32 TCP connections.
 - 26 UDP connections.
 - Destination port 443 was the most frequently observed.
 
 ### TLS Analysis
+
 - 35 TLS log records.
 - 34 TLS 1.3 records.
 - 1 TLS 1.2 record.
 - 19 records indicated established TLS connections.
 
 ### Unusual Event Analysis
+
 - 3 unusual events recorded in `weird.log`.
 - 1 QUIC-related event.
 - 2 `bad_HTTP_request` events.
@@ -112,6 +116,7 @@ Processed the captured PCAP files using Zeek and examined:
 These events were investigated as possible protocol interpretation issues and were not treated as confirmed malicious activity.
 
 ### Port Scan Analysis
+
 - 1,000 TCP connection records in Zeek.
 - 999 connections recorded with `REJ`.
 - 1 connection recorded with `RSTOS0`.
@@ -145,12 +150,28 @@ Detailed investigation reports are available below:
 - Unusual protocol events do not necessarily indicate malicious activity.
 - Zeek's port scan connection record did not capture the SYN-ACK observed in Wireshark; therefore, port 22 was confirmed using Wireshark evidence.
 
-## 10. Conclusion
+## 10. Skills Demonstrated
+
+- Network traffic analysis using Wireshark.
+- Packet inspection and TCP handshake analysis.
+- DNS query and response investigation.
+- TLS metadata analysis.
+- Zeek structured log analysis.
+- TCP SYN port scan investigation.
+- Basic network security investigation and reporting.
+
+## 11. Conclusion
 
 This project provided hands-on experience in network traffic capture, packet-level investigation, protocol analysis, and structured log analysis using Wireshark and Zeek.
 
 It demonstrates practical skills relevant to entry-level Security Operations Center (SOC) activities, including identifying unusual traffic patterns and documenting network investigation findings.
 
-## 11. Disclaimer
+## 12. Disclaimer
 
 All scanning activity was performed against the local loopback interface in a controlled lab environment for educational purposes.
+
+## 13. Author
+
+GitHub: [@fahadahmad777](https://github.com/fahadahmad777)
+
+Project: Network Traffic Analysis using Wireshark and Zeek
