@@ -1,0 +1,31 @@
+PORT SCAN ANALYSIS
+
+Objective:
+To simulate TCP SYN port scanning and investigate
+the resulting network traffic using Wireshark and Zeek.
+
+Tool Used:
+Nmap, tcpdump, Wireshark and Zeek.
+
+Target:
+127.0.0.1
+
+Scan:
+TCP SYN scan (-sS) targeting ports 1-1000.
+
+Wireshark Findings:
+- Repeated TCP SYN packets were observed.
+- SYN packets targeted multiple destination ports.
+- Port 22 responded with SYN-ACK.
+- This indicated that SSH was listening on port 22.
+
+Zeek Findings:
+- Total TCP connection records: 1000
+- REJ connections: 999
+- RSTOS0 connections: 1
+
+Conclusion:
+The captured traffic demonstrated a TCP SYN port scan.
+Wireshark showed the packet-level scan behaviour, while
+Zeek conn.log provided structured connection records.
+The activity was generated in a controlled local lab.

@@ -1,0 +1,31 @@
+DNS TRAFFIC ANALYSIS
+
+Tool: Zeek
+Source: network_traffic.pcapng
+
+Total DNS records: 30
+
+DNS Response Codes:
+- NOERROR: 29
+- NXDOMAIN: 1
+
+DNS Query Types:
+- A: 19
+- AAAA: 3
+- HTTPS: 1
+
+Observations:
+- DNS requests were made to 1.1.1.1.
+- Microsoft, Cloudflare and Stripe-related domains
+  appeared in the captured traffic.
+- Most recorded DNS responses returned NOERROR.
+- One request returned NXDOMAIN.
+
+SOC Analysis:
+The traffic shows normal DNS resolution activity.
+The single NXDOMAIN response is not sufficient to
+indicate malicious activity.
+
+Conclusion:
+Zeek successfully extracted DNS information from
+the baseline network capture.

@@ -1,0 +1,33 @@
+ZEek WEIRD LOG ANALYSIS
+
+Tool: Zeek
+Source: network_traffic.pcapng
+
+Total unusual events: 3
+
+Findings:
+
+1. QUIC_spurious_short_header_packet_threshold_crossed
+   Count: 1
+   Observation: Unusual QUIC short-header packet
+   parsing behaviour was observed.
+
+2. bad_HTTP_request
+   Count: 2
+   Destination: External IP Address
+   Destination port: 80
+
+   Observation: Traffic was not interpreted as
+   valid HTTP requests. Inspection of the TCP stream
+   showed binary-looking data, possibly associated
+   with TURN/STUN-related communication.
+
+SOC Assessment:
+These events indicate unusual protocol behaviour.
+There is insufficient evidence to confirm malicious
+activity.
+
+Conclusion:
+Zeek's weird.log helped identify traffic requiring
+further investigation and demonstrated the importance
+of validating alerts before classifying an incident.

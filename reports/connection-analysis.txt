@@ -1,0 +1,44 @@
+NETWORK CONNECTION ANALYSIS
+
+Tool: Zeek
+Source: network_traffic.pcapng
+
+Total connections: 58
+
+Protocol Distribution:
+- TCP: 32
+- UDP: 26
+
+Connection States:
+- SF: 35
+- S1: 16
+- OTH: 3
+- S0: 2
+- RSTRH: 1
+- SHR: 1
+
+Destination Ports:
+- 443: 46
+- 53: 6
+- 80: 2
+- 5353: 2
+- 3478: 2
+
+Observations:
+- HTTPS traffic on port 443 was dominant.
+- DNS traffic was observed on port 53.
+- HTTP, mDNS and STUN/TURN-related traffic
+  appeared in the capture.
+- Most connections were recorded as SF.
+- Some connections had incomplete or unusual
+  connection states.
+
+SOC Analysis:
+The captured traffic mainly represents normal
+network communication. Unusual connection states
+would require further investigation before being
+classified as suspicious.
+
+Conclusion:
+Zeek successfully identified network protocols,
+destination ports and connection states.

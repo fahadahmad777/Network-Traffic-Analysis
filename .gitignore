@@ -1,0 +1,5 @@
+# Private baseline capture
+captures/network_traffic.pcapng
+
+# Private baseline Zeek logs
+zeek/baseline-logs/

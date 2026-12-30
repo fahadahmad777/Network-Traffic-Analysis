@@ -1,0 +1,38 @@
+TLS ANALYSIS REPORT
+
+Tool: Zeek
+Source: network_traffic.pcapng
+
+Total TLS records: 35
+
+TLS Versions:
+- TLS 1.3: 34
+- TLS 1.2: 1
+
+Established TLS connections:
+- 19
+
+Observed domains include:
+- www.google.com
+- web.kick.com
+- assets.kick.com
+- js.stripe.com
+- search.brave.com
+- settings-win.data.microsoft.com
+
+Observations:
+- TLS 1.3 was the dominant protocol version.
+- TLS 1.2 was also present.
+- Multiple web service and content delivery domains
+  were observed.
+- TLS encrypts application data, limiting visibility
+  into communication contents.
+
+SOC Assessment:
+The logs provide useful metadata for investigating
+encrypted network connections. No malicious activity
+can be concluded from these records alone.
+
+Conclusion:
+Zeek successfully extracted TLS metadata from
+the baseline network capture.
